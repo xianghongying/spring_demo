@@ -1,0 +1,34 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-spring-dp
+  namespace: test
+spec:
+  selector:
+    matchLabels:
+      name: hello-spring
+  template:
+    metadata:
+      name: hello-spring
+      labels:
+        name: hello-spring
+    spec:
+      containers:
+        - name: hello-spring
+          image: registry.cn-hangzhou.aliyuncs.com/xhyimages/hello-spring:v1.0.0
+          ports:
+            - containerPort: 8080
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-spring-svc
+  namespace: test
+spec:
+  selector:
+    name: hello-spring
+  ports:
+    - port: 80
+      targetPort: 8080
